@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nutrition Dashboard</title>
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --light: #f0fff4;
+            --accent: #95d5b2;
+            --bg: #e9f5ec;
+            --text: #344e41;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 40px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .sidebar ul li:hover {
+            color: var(--accent);
+        }
+
+        /* Main Dashboard */
+        .main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .main h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            width: calc(33.3% - 20px);
+            min-width: 220px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .card p {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-top: 40px;
+        }
+
+        .section h2 {
+            margin-bottom: 15px;
+        }
+
+        .chart-placeholder,
+        .meal-log {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-placeholder {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .meal-log table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .meal-log th,
+        .meal-log td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .meal-log th {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        @media screen and (max-width: 768px) {
+            .cards {
+                flex-direction: column;
+            }
+
+            .card {
+                width: 100%;
+            }
+
+            .sidebar {
+                display: none;
+            }
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            padding: 8px 0;
+            transition: color 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            color: #b7e4c7;
+            /* light green on hover */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>NutriTrack</h2>
+        <ul>
+            <li><a href="nutrition.html">🏠 Dashboard</a></li>
+            <li><a href="setting.html">⚙️ Settings</a></li>
+            <li><a href="logout.html">🚪 Logout</a></li>
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+    
+        <div class="cards">
+            <div class="card">
+                <h3>Calories</h3>
+                <p>1,350 / 2,000 kcal</p>
+            </div>
+            <div class="card">
+                <h3>Protein</h3>
+                <p>65g / 100g</p>
+            </div>
+            <div class="card">
+                <h3>Water</h3>
+                <p>5 / 8 glasses</p>
+            </div>
+        </div>
+
+        <!-- Health Thought Section -->
+        <div class="section">
+            <h2>🌿 Thought of the Day</h2>
+            <div class="health-thought">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80"
+                    alt="Healthy Food" />
+                <blockquote>
+                    <p>“Take care of your body. It’s the only place you have to live.”</p>
+                    <footer>— Jim Rohn</footer>
+                </blockquote>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Log Today's Meal</h2>
+
+            <!-- Meal Input Form -->
+            <div class="meal-log" style="margin-bottom: 20px;">
+                <form id="mealForm">
+                    <input type="text" id="mealName" placeholder="Meal Name" required
+                        style="padding: 10px; margin-right: 10px; width: 30%;">
+                    <input type="number" id="mealCalories" placeholder="Calories (kcal)" required
+                        style="padding: 10px; margin-right: 10px; width: 20%;">
+                    <input type="time" id="mealTime" required style="padding: 10px; margin-right: 10px;">
+                    <button type="submit"
+                        style="padding: 10px 20px; background-color: #2d6a4f; color: white; border: none; border-radius: 5px; cursor: pointer;">Log
+                        Meal</button>
+                </form>
+            </div>
+
+            <!-- Recent Meal Table -->
+            <h2>Recent Meals</h2>
+            <div class="meal-log">
+                <table id="mealTable">
+                    <thead>
+                        <tr>
+                            <th>Meal</th>
+                            <th>Calories</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Logged meals will appear here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script>
+        const mealForm = document.getElementById('mealForm');
+        const mealTable = document.getElementById('mealTable').querySelector('tbody');
+
+        mealForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('mealName').value.trim();
+            const calories = document.getElementById('mealCalories').value.trim();
+            const time = document.getElementById('mealTime').value;
+
+            if (name && calories && time) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+        <td>${name}</td>
+        <td>${calories} kcal</td>
+        <td>${time}</td>
+      `;
+
+                mealTable.prepend(row); // Add to top of table
+
+                // Reset the form
+                mealForm.reset();
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

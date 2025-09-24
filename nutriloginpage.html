@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriTrack | Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(120deg, #d4fc79 0%, #96e6a1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 40px 30px;
+      width: 350px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .login-container img.logo {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+
+    .login-container h2 {
+      color: #2d6a4f;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .login-container input[type="text"],
+    .login-container input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #b7e4c7;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      background-color: #f0fff4;
+      transition: all 0.2s ease;
+    }
+
+    .login-container input:focus {
+      border-color: #40916c;
+      box-shadow: 0 0 5px rgba(64, 145, 108, 0.5);
+    }
+
+    .show-password {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      margin: 10px 0 20px;
+      color: #2d6a4f;
+      justify-content: flex-start;
+    }
+
+    .show-password input {
+      margin-right: 8px;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      background: #2d6a4f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease-in-out;
+    }
+
+    .login-container button:hover {
+      background: #1b4332;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #344e41;
+    }
+
+    .footer a {
+      color: #2d6a4f;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>NutriTrack Login</h2>
+    <form action="/dashboard.html" method="POST">
+      <input type="text" name="username" placeholder="Username or Email" required />
+      <input type="password" name="password" id="password" placeholder="Password" required />
+
+      <div class="show-password">
+        <input type="checkbox" id="togglePassword" />
+        <label for="togglePassword">Show Password</label>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+    <div class="footer">
+      Don't have an account? <a href="#">Create one</a>
+    </div>
+  </div>
+
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordField = document.getElementById('password');
+
+    togglePassword.addEventListener('change', function () {
+      passwordField.type = this.checked ? 'text' : 'password';
+    });
+  </script>
+</body>
+</html>
